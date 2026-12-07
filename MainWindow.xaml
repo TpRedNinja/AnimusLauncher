@@ -114,6 +114,7 @@
                             <TextBlock x:Name="TxtPath" Text="(not set)" FontSize="11" Foreground="#FFFFFF" TextWrapping="Wrap" Margin="0,0,0,8"/>
                             <Button Content="LOCATE GAME .EXE" Click="LocateGame" Background="#111D24" Foreground="#00F0FF" BorderBrush="#253A47" Height="30" Cursor="Hand"/>
                             <Button Content="AUTO-DETECT ALL GAMES" Click="AutoDetectClick" Background="#111D24" Foreground="#00F0FF" BorderBrush="#253A47" Height="30" Cursor="Hand" Margin="0,8,0,0"/>
+                            <CheckBox x:Name="ChkJackTheRipper" Content="LAUNCH INTO JACK THE RIPPER" IsChecked="True" Visibility="Collapsed" Foreground="#00F0FF" FontSize="12" Margin="0,15,0,0" Cursor="Hand"/>
                         </StackPanel>
 
                         <Button VerticalAlignment="Bottom" Height="55" Background="#00F0FF" BorderThickness="0" Cursor="Hand" Click="ExecuteLaunch">

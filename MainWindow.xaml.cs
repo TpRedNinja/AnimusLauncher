@@ -173,6 +173,7 @@ namespace AnimusLauncher
             TxtSelectedTitle.Text = game.Title;
             TxtSelectedEra.Text = $"Target Era: {game.Year} // {game.Era}";
             TxtPath.Text = string.IsNullOrEmpty(game.ExePath) ? "(not set — click LOCATE GAME .EXE)" : game.ExePath;
+            ChkJackTheRipper.Visibility = game.Id == "ACS" ? Visibility.Visible : Visibility.Collapsed;
         }
 
         // Loads art\<file> from next to the .exe; grey version for games that aren't installed
@@ -245,6 +246,13 @@ namespace AnimusLauncher
                     UseShellExecute = true
                 });
                 TxtStatus.Text = $"SIMULATION ACTIVE: {_selected.Id}";
+
+                // Syndicate: set the game's Jack the Ripper flag as soon as the game allows it
+                if (_selected.Id == "ACS" && ChkJackTheRipper.IsChecked == true)
+                {
+                    TxtStatus.Text = "SYNCHRONIZING JACK THE RIPPER MEMORY...";
+                    JackTheRipperPatch.Start(_selected.ExePath, message => Dispatcher.Invoke(() => TxtStatus.Text = message));
+                }
             }
             catch (Exception ex)
             {
